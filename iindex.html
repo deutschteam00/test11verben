@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Сильные глаголы — тест</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f2f5f9;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    background:white;
+    width:600px;
+    padding:30px;
+    border-radius:16px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+.question{
+    font-size:28px;
+    margin-bottom:10px;
+    color:#2c3e50;
+}
+
+.translation{
+    color:#666;
+    margin-bottom:20px;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background:#3498db;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:#2980b9;
+}
+
+.feedback{
+    margin-top:20px;
+    font-size:18px;
+    font-weight:bold;
+    min-height:30px;
+}
+
+.score{
+    margin-top:15px;
+    font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Сильные глаголы 🇩🇪</h1>
+
+    <div class="question" id="verb"></div>
+    <div class="translation" id="translation"></div>
+
+    <input type="text" id="praeteritum"
+    placeholder="Präteritum">
+
+    <input type="text" id="perfekt"
+    placeholder="Perfekt">
+
+    <input type="text" id="russian"
+    placeholder="Перевод на русский">
+
+    <button onclick="checkAnswer()">Проверить</button>
+    <button onclick="nextVerb()">Следующий глагол</button>
+
+    <div class="feedback" id="feedback"></div>
+
+    <div class="score" id="score"></div>
+
+</div>
+
+<script>
+
+const verbs = [
+
+{
+inf:"braten",
+ru:"жарить",
+pra:"briet",
+per:"gebraten"
+},
+
+{
+inf:"fallen",
+ru:"падать",
+pra:"fiel",
+per:"ist gefallen"
+},
+
+{
+inf:"fangen",
+ru:"ловить",
+pra:"fing",
+per:"gefangen"
+},
+
+{
+inf:"halten",
+ru:"держать; останавливаться",
+pra:"hielt",
+per:"gehalten"
+},
+
+{
+inf:"lassen",
+ru:"оставлять; позволять; заставлять",
+pra:"ließ",
+per:"gelassen"
+},
+
+{
+inf:"laufen",
+ru:"бежать",
+pra:"lief",
+per:"ist gelaufen"
+},
+
+{
+inf:"raten",
+ru:"советовать",
+pra:"riet",
+per:"geraten"
+},
+
+{
+inf:"schlafen",
+ru:"спать",
+pra:"schlief",
+per:"geschlafen"
+},
+
+{
+inf:"heißen",
+ru:"зваться, называться",
+pra:"hieß",
+per:"geheißen"
+},
+
+{
+inf:"gehen",
+ru:"идти",
+pra:"ging",
+per:"ist gegangen"
+},
+
+{
+inf:"rufen",
+ru:"кричать, звать",
+pra:"rief",
+per:"gerufen"
+}
+
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function loadVerb(){
+
+    const v = verbs[current];
+
+    document.getElementById("verb").innerText = v.inf;
+
+    document.getElementById("translation").innerText =
+    "Введите формы и перевод";
+
+    document.getElementById("praeteritum").value = "";
+    document.getElementById("perfekt").value = "";
+    document.getElementById("russian").value = "";
+
+    document.getElementById("feedback").innerText = "";
+
+    answered = false;
+}
+
+function checkAnswer(){
+
+    if(answered) return;
+
+    const v = verbs[current];
+
+    const pra =
+    document.getElementById("praeteritum")
+    .value.trim().toLowerCase();
+
+    const per =
+    document.getElementById("perfekt")
+    .value.trim().toLowerCase();
+
+    const ru =
+    document.getElementById("russian")
+    .value.trim().toLowerCase();
+
+    let points = 0;
+
+    if(pra === v.pra.toLowerCase()){
+        points++;
+    }
+
+    if(per === v.per.toLowerCase()){
+        points++;
+    }
+
+    if(
+        ru.includes(v.ru.split(";")[0].toLowerCase())
+    ){
+        points++;
+    }
+
+    if(points === 3){
+
+        document.getElementById("feedback").innerHTML =
+        "✅ Всё правильно!";
+
+        score++;
+
+    } else {
+
+        document.getElementById("feedback").innerHTML =
+        "❌ Правильно:<br>" +
+        "Präteritum: <b>" + v.pra + "</b><br>" +
+        "Perfekt: <b>" + v.per + "</b><br>" +
+        "Перевод: <b>" + v.ru + "</b>";
+    }
+
+    document.getElementById("score").innerText =
+    "Счёт: " + score + " / " + verbs.length;
+
+    answered = true;
+}
+
+function nextVerb(){
+
+    current++;
+
+    if(current >= verbs.length){
+        current = 0;
+    }
+
+    loadVerb();
+}
+
+loadVerb();
+
+document.getElementById("score").innerText =
+"Счёт: 0 / " + verbs.length;
+
+</script>
+
+</body>
+</html>
